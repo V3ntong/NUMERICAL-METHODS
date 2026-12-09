@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Queue Trend Analyzer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="analyzer-card" class="card">
+  <div class="fx" aria-hidden="true">
+    <div class="fx-spot"></div>
+    <canvas class="fx-stars"></canvas>
+    <div class="fx-border"></div>
+  </div>
+
+  <header class="header">
+    <h1>Queue Trend Analyzer</h1>
+    <p class="subtitle">Deterministic fluid model &middot; Q(t) = max(0, Q&#8320; + (&lambda; &minus; &micro;)&middot;t)</p>
+  </header>
+
+  <form id="queue-form" novalidate>
+    <div class="fields">
+      <div class="field">
+        <label for="lambda">Arrival rate (&lambda;)</label>
+        <input id="lambda" name="lambda" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 10" aria-describedby="lambda-error">
+        <p class="error" id="lambda-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="mu">Processing rate (&micro;)</label>
+        <input id="mu" name="mu" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 5" aria-describedby="mu-error">
+        <p class="error" id="mu-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="q0">Initial queue (Q&#8320;)</label>
+        <input id="q0" name="q0" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 20" aria-describedby="q0-error">
+        <p class="error" id="q0-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="time">Time (T)</label>
+        <input id="time" name="time" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 10" aria-describedby="time-error">
+        <p class="error" id="time-error" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn">Analyze</button>
+      <p class="hint">Rates and time must share the same unit.</p>
+    </div>
+  </form>
+
+  <section id="results" class="results" hidden>
+    <div id="live-result" aria-live="polite">
+      <div class="status-line">
+        <span id="status-badge" class="badge"></span>
+      </div>
+      <p id="explanation" class="explanation"></p>
+    </div>
+
+    <dl id="metrics" class="metrics"></dl>
+
+    <figure class="chart-figure">
+      <div id="chart" class="chart"></div>
+      <figcaption>Queue length Q(t) from t = 0 to t = T.</figcaption>
+    </figure>
+
+    <details class="math">
+      <summary>Show the formulas and substitutions</summary>
+      <div id="math-body" class="math-body"></div>
+    </details>
+  </section>
+</main>
+
+<script src="math.js"></script>
+<script src="app.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>
